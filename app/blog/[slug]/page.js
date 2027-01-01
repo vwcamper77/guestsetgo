@@ -9,7 +9,8 @@ import { articleStructuredData, documentFor, publicPageMetadata } from '@/lib/se
 export const dynamicParams = true;
 export const dynamic = 'force-dynamic';
 export function generateStaticParams() { return articles.map(a => ({ slug: a.slug })); }
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const a = articles.find(a => a.slug === params.slug);
   if (!a) { const remote=(await smrArticles()).find(a=>a.slug===params.slug); return remote?smrMetadata(remote):{}; }
   return publicPageMetadata(documentFor(`/blog/${a.slug}`));
@@ -22,7 +23,8 @@ function heroAlt(article) {
     : 'Illustration of printed welcome pages becoming a structured digital property guide';
 }
 
-export default async function Article({ params }) {
+export default async function Article(props) {
+  const params = await props.params;
   const a = articles.find(a => a.slug === params.slug);
   if (!a) {
     const remote=(await smrArticles()).find(a=>a.slug===params.slug);

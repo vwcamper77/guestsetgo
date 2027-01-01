@@ -60,15 +60,15 @@ export async function POST(req) {
   let event;
   try {
     event = stripe().webhooks.constructEvent(raw, sig, process.env.STRIPE_WEBHOOK_SECRET);
-  } catch (err) {
-    return NextResponse.json({ error: `Webhook signature check failed: ${err.message}` }, { status: 400 });
+  } catch {
+    return NextResponse.json({ error: "Webhook signature check failed." }, { status: 400 });
   }
 
   try {
     switch (event.type) {
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
-        const s = event.data.object;
+        const s = await stripe().checkout.sessions.retrieve(event.data.object.id);
         const uid = s.client_reference_id || s.metadata?.uid;
         if (!uid) break;
         const ref = db().collection("users").doc(uid);

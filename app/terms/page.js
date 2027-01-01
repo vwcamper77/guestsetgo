@@ -15,7 +15,7 @@ export default function Terms() {
       <p>GuestSetGo helps hosts build digital guest guidebooks for holiday lets. House-photo uploads and numbered instructions are part of the editor. Welcome folder conversion is a separate £79 purchase per property; document uploads, AI conversion and preparation help unlock after payment. You review converted information before publishing.</p>
 
       <h2>Your account</h2>
-      <p>You're responsible for the accuracy of what you put in your guidebook (Wi-Fi details, check-in steps, local recommendations) and for keeping your login secure. You must be the host or authorised to manage the property you add.</p>
+      <p>You&apos;re responsible for the accuracy of what you put in your guidebook (Wi-Fi details, check-in steps, local recommendations) and for keeping your login secure. You must be the host or authorised to manage the property you add.</p>
 
       <h2>Plans and billing</h2>
       <p>Host costs £6 per property per month or £60 per property per year. Agency costs £4 per property per month with a minimum of five properties (£20 per month). There is no mandatory setup fee. Subscriptions renew at the chosen interval until cancelled. Existing Starter purchases retain their original 12-month term.</p>
@@ -25,19 +25,19 @@ export default function Terms() {
       <p>Assisted setup costs £79 once per property and covers conversion of one batch of up to eight supplied photos into a draft manual for your approval. Hosting is separate. Larger portfolio migrations are quoted separately. Contact hello@guestsetgo.com about changes, delivery timing, cancellation or refunds for assisted work; your applicable statutory rights remain unaffected.</p>
 
       <h2>Cancelling</h2>
-      <p>Cancel a subscription any time; it stays active until the end of the period you've already paid for, then stops renewing. A Starter guidebook stays live for the 12 months you paid for and isn't auto-renewed.</p>
+      <p>Cancel a subscription any time; it stays active until the end of the period you&apos;ve already paid for, then stops renewing. A Starter guidebook stays live for the 12 months you paid for and isn&apos;t auto-renewed.</p>
 
       <h2>Guest access</h2>
-      <p>Guests open a guidebook via a link or QR code without creating an account. We're not responsible for guests sharing that link beyond the stay it was intended for — hosts control what information goes into a guidebook, including keeping sensitive details (like key safe codes) out of it.</p>
+      <p>Guests open a guidebook via a link or QR code without creating an account. We&apos;re not responsible for guests sharing that link beyond the stay it was intended for — hosts control what information goes into a guidebook, including keeping sensitive details (like key safe codes) out of it.</p>
 
       <h2>Acceptable use</h2>
-      <p>Don't use GuestSetGo for properties you're not authorised to manage, or to publish anything illegal, abusive, or misleading to guests.</p>
+      <p>Don&apos;t use GuestSetGo for properties you&apos;re not authorised to manage, or to publish anything illegal, abusive, or misleading to guests.</p>
 
       <h2>Liability</h2>
-      <p>We aim to keep the service available and your data safe, but we can't guarantee uninterrupted uptime. We're not liable for losses arising from guidebook content you've written yourself, or from guests misusing information you've chosen to include.</p>
+      <p>We aim to keep the service available and your data safe, but we can&apos;t guarantee uninterrupted uptime. We&apos;re not liable for losses arising from guidebook content you&apos;ve written yourself, or from guests misusing information you&apos;ve chosen to include.</p>
 
       <h2>Changes</h2>
-      <p>We may update these terms as the product changes. We'll post the new version here with an updated date.</p>
+      <p>We may update these terms as the product changes. We&apos;ll post the new version here with an updated date.</p>
 
       <h2>Contact</h2>
       <p>Questions about these terms: hello@guestsetgo.com.</p>

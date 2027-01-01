@@ -6,7 +6,8 @@ import { shareCard } from '@/lib/share-card';
 export const alt = 'Practical hosting advice from GuestSetGo';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export default async function Image({ params }) {
+export default async function Image(props) {
+  const params = await props.params;
   const article = articles.find(a => a.slug === params.slug);
   if (!article?.image || !/\.jpe?g$/i.test(article.image)) return shareCard({ title: article?.title });
   const bytes = await readFile(path.join(process.cwd(), 'public', 'editorial', article.image));

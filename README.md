@@ -2,7 +2,7 @@
 
 Digital guest guidebooks for holiday lets. Hosts sign up, build a guidebook from their phone (photo how-tos with tap-to-mark dots, walking routes, check-out form), pay with Stripe, and share a QR code with guests.
 
-**Stack:** Next.js 14 (App Router) on Vercel · Firebase Auth, Firestore and Storage · Stripe Checkout, Billing Portal and webhooks.
+**Stack:** Next.js 15 (App Router) on Vercel · Firebase Auth, Firestore and Storage · Stripe Checkout, Billing Portal and webhooks.
 
 ## What's in it
 

@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import FolderConversion from "@/components/FolderConversion";
 
-export default function Page({ params }) {
+export default function Page(props) {
+  const params = use(props.params);
   const { api } = useAuth();
   const [property, setProperty] = useState(null);
   const [dirty, setDirty] = useState(false);

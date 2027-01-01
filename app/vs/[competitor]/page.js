@@ -6,13 +6,15 @@ import { articleStructuredData, publicPageMetadata } from '@/lib/seo.mjs';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return comparisons.map(c => ({ competitor: c.slug })); }
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const c = comparisons.find(c => c.slug === params.competitor);
   if (!c) return {};
   return publicPageMetadata({ path: `/vs/${c.slug}`, title: `GuestSetGo vs ${c.name}: holiday let guide comparison`, description: c.description, openGraphTitle: `GuestSetGo vs ${c.name}`, type: 'article', publishedTime: '2026-10-16' });
 }
 
-export default function Comparison({ params }) {
+export default async function Comparison(props) {
+  const params = await props.params;
   const c = comparisons.find(c => c.slug === params.competitor);
   if (!c) notFound();
   const sections = [...c.sections, ['What GuestSetGo costs and includes', 'Host hosting costs £6 per property monthly or £60 annually. Agency hosting is £4 per property monthly for five or more properties, with a minimum £20 monthly bill. Build and preview free; publishing your first guide starts a 30-day trial for one property without a card. Optional folder conversion costs £79 once per property for one batch of up to eight source photos, with AI draft conversion and preparation help. Hosting is separate. One property with conversion and annual hosting is £139 in the first year, then £60 annually until cancelled. When hosting or the trial expires, guests can no longer open the guide.'], ['Make your decision with real guest tasks', 'Use the same property information when comparing options. Ask someone unfamiliar with the home to find arrival details, connect to Wi-Fi and follow one appliance instruction. Check the result on a small phone, including every map and contact link. Choose the product or existing workflow that you can keep accurate. No platform can promise fewer guest messages or better reviews without evidence from your own stays.']];

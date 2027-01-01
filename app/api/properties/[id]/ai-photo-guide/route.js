@@ -4,12 +4,18 @@ export const dynamic = "force-dynamic";
 
 const SYSTEM = `You help holiday-let hosts write short guest instructions from a photo of something in their property (a remote control, fuse box, appliance, bin store, etc). Reply with JSON only, no other text: {"title": a short heading guests will read, "area": where in the property it is, "steps": an array of up to 4 short, plain, imperative instructions a guest can follow}. Base this on what's visible in the photo. If the host gave a note, treat it as the source of truth for anything the photo alone doesn't make clear.`;
 
+function allowedGuidePhoto(imageUrl, property) {
+  if (typeof imageUrl !== "string" || !/^https:\/\/firebasestorage\.googleapis\.com\//.test(imageUrl)) return false;
+  const photos = [property.propertyPhoto, ...(property.photoGuides || [])].filter(Boolean);
+  return photos.some((photo) => photo.img === imageUrl);
+}
+
 export const POST = handle(async (req, { params }) => {
   const user = await requireUser(req);
-  await requireProperty(user, params.id);
+  const { data: property } = await requireProperty(user, params.id);
 
   const { imageUrl, note } = await req.json().catch(() => ({}));
-  if (!imageUrl) throw new HttpError(400, "No photo to look at.");
+  if (!allowedGuidePhoto(imageUrl, property)) throw new HttpError(400, "Use a photo from this guidebook.");
   if (!process.env.OPENAI_API_KEY) throw new HttpError(500, "AI assist isn't set up yet.");
 
   const res = await fetch("https://api.openai.com/v1/chat/completions", {

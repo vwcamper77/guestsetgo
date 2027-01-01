@@ -5,7 +5,8 @@ import { liveProperty, ratingsFor } from "@/lib/guest";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const prop = await liveProperty(params.slug).catch(() => null);
   return {
     title: prop ? `${prop.data.name} guidebook` : "Guidebook",
@@ -14,7 +15,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function GuestPage({ params }) {
+export default async function GuestPage(props) {
+  const params = await props.params;
   const prop = await liveProperty(params.slug);
   if (!prop) notFound();
   const ratings = await ratingsFor(prop.ref);

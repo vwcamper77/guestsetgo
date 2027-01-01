@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, use } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import Guidebook from "@/components/Guidebook";
 import { Text, StringList, ObjectList } from "@/components/editors";
@@ -18,7 +18,8 @@ const TABS = [
   ["local", "Local picks"], ["leave", "Check-out"], ["share", "QR and sharing"], ["feedback", "Check-outs and ratings"],
 ];
 
-export default function EditProperty({ params }) {
+export default function EditProperty(props) {
+  const params = use(props.params);
   const { api } = useAuth();
   const router = useRouter();
   const [p, setP] = useState(null);

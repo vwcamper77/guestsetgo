@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { waNumber } from "@/lib/slug";
 import ArrivalDirections from "./ArrivalDirections";
 import { arrivalDestination } from "@/lib/arrival.mjs";
@@ -275,7 +276,7 @@ export default function Guidebook({ property: p, ratings = {}, preview = false }
           </div>
         </section>
       </main>
-      <footer className="gb-foot"><span>Guidebook by</span><a href="/" className="logo brand-logo guest-brand" aria-label="GuestSetGo home"><img src="/brand/guestsetgo-logo.png" alt="GuestSetGo" width={2172} height={724} /></a></footer>
+      <footer className="gb-foot"><span>Guidebook by</span><Link href="/" className="logo brand-logo guest-brand" aria-label="GuestSetGo home"><img src="/brand/guestsetgo-logo.png" alt="GuestSetGo" width={2172} height={724} /></Link></footer>
     </div>
   );
 }
