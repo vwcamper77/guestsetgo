@@ -145,7 +145,7 @@ test("assisted webhook grants no hosting and retries do not duplicate payment re
   const route = await moduleFromFile("../app/api/stripe/webhook/route.js", {
     NextResponse: { json: (data, options = {}) => ({ data, status: options.status || 200 }) },
     FieldValue: { serverTimestamp: () => "now" }, db,
-    stripe: () => ({ webhooks: { constructEvent: () => event } }), planForPrice: () => null,
+    stripe: () => ({ webhooks: { constructEvent: () => event }, checkout: { sessions: { retrieve: async () => event.data.object } } }), planForPrice: () => null,
     allowance: plans.allowance, subscriptionPeriodEnd, invoiceSubscription,
   });
   const session = { id: "cs_assisted", mode: "payment", customer: "cus_test", client_reference_id: "host1", payment_status: "unpaid", payment_intent: "pi_assisted", created: 1700000000, amount_total: 7900, currency: "gbp", metadata: { plan: "assisted", propertyId: "property1" } };

@@ -59,7 +59,7 @@ function Dashboard() {
       </form>
 
       {items === null ? <p className="muted">Loading guidebooks…</p> : items.length === 0 ? (
-        <p className="empty">No guidebooks yet. Add your first property above and we'll start you off with the usual sections.</p>
+        <p className="empty">No guidebooks yet. Add your first property above and we&apos;ll start you off with the usual sections.</p>
       ) : (
         <div className="pcards">
           {items.map((p) => (

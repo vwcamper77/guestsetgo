@@ -41,7 +41,7 @@ export default function ShareTab({ property: p }) {
     {!p.published && <p className="notice warn">This guidebook is a draft. Publish it before sending it to guests.</p>}
     <h2>Send your guest their welcome guide</h2>
     <label className="field"><span>Guest email (optional)</span><input type="email" value={recipient} onChange={e => setRecipient(e.target.value)} placeholder="guest@example.com" /></label>
-    <label className="field"><span>Welcome message for email and print</span><textarea rows={4} value={welcome} onChange={e => setWelcome(e.target.value)} /><small className="muted">Starts with your guide's welcome message. Changes here apply to this sharing session.</small></label>
+    <label className="field"><span>Welcome message for email and print</span><textarea rows={4} value={welcome} onChange={e => setWelcome(e.target.value)} /><small className="muted">Starts with your guide&apos;s welcome message. Changes here apply to this sharing session.</small></label>
     <div className="btnrow">
       <a className="btn solid small" href={`mailto:${encodeURIComponent(recipient)}?${query}`}>Open email app</a>
       <a className="btn small" href={`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(recipient)}&${query}`} target="_blank" rel="noopener noreferrer">Outlook</a>

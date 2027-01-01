@@ -15,7 +15,7 @@ export default function PicksEditor({ picks = [], origin, onChange }) {
             <label className="field"><span>Name</span><input type="text" value={p.name} onChange={(e) => set(i, { name: e.target.value })} placeholder="e.g. The Ship Inn" /></label>
             <label className="field"><span>Type</span><input type="text" value={p.type} onChange={(e) => set(i, { type: e.target.value })} placeholder="Pub, Fish and chips, Beach…" /></label>
           </div>
-          <label className="field"><span>Why you'd send a friend there</span><textarea value={p.desc} onChange={(e) => set(i, { desc: e.target.value })} /></label>
+          <label className="field"><span>Why you&apos;d send a friend there</span><textarea value={p.desc} onChange={(e) => set(i, { desc: e.target.value })} /></label>
           <div className="grid2">
             <label className="field"><span>Destination (B) — Google Maps</span><input type="text" value={p.dest} onChange={(e) => set(i, { dest: e.target.value })} placeholder="Business name and town, or full address" />
               <small>{p.dest?.trim() ? "Use a precise place name and address, then check the route below." : "Add a destination to show guests the Google Maps directions button."}</small></label>

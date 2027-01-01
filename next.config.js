@@ -1,8 +1,10 @@
 const { publicRedirects } = require("./lib/public-redirects");
+const { securityHeaders } = require("./lib/security-headers");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   env: { NEXT_PUBLIC_RELEASE_ID: process.env.VERCEL_URL || "local" },
   async redirects() {
     return publicRedirects();
@@ -15,12 +17,16 @@ const nextConfig = {
       { source: "/__/firebase/init.json", destination: `https://${firebaseHost}/__/firebase/init.json` },
     ];
   },
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders() },
+      { source: "/", headers: securityHeaders() },
+    ];
+  },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "firebasestorage.googleapis.com" }],
   },
-  experimental: {
-    serverComponentsExternalPackages: ["firebase-admin"],
-  },
+  serverExternalPackages: ["firebase-admin"],
 };
 
 module.exports = nextConfig;
